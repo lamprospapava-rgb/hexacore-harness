@@ -1,0 +1,21 @@
+{
+  "name": "hexacore-harness",
+  "version": "2.0.0",
+  "description": "Επαγγελματικό AI agent harness τύπου Claude Code: εργαλεία, άδειες, sessions, subagents, MCP, hooks, προγραμματισμός εργασιών, παραγωγή εικόνας/βίντεο/ήχου, computer use και web dashboard. Υποστηρίζει OpenRouter.",
+  "type": "module",
+  "bin": {
+    "hexacore": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "cli": "node src/index.js",
+    "app": "node src/server.js",
+    "serve": "node src/index.js serve",
+    "daemon": "node src/index.js daemon",
+    "test": "node --test test/harness.test.js test/models.test.js test/benchmarks.test.js test/classifier.test.js test/fixes.test.js test/server.test.js test/v2.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

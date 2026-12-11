@@ -1,0 +1,28 @@
+{
+  "defaults": { "mode": "auto", "permissionMode": "default" },
+  "providers": {
+    "lmstudio": { "type": "openai", "baseUrl": "http://localhost:1234/v1" }
+  },
+  "models": [
+    { "provider": "openrouter", "model": "anthropic/claude-opus-5.5" },
+    { "provider": "openrouter", "model": "anthropic/claude-sonnet-5.5" },
+    { "provider": "lmstudio", "model": "qwen2.5-coder-7b-instruct" }
+  ],
+  "media": {
+    "provider": "openrouter",
+    "image": { "model": "google/gemini-2.5-flash-image" },
+    "video": { "model": "google/veo-3.1" },
+    "speech": { "model": "google/gemini-3.8-flash-lite-tts", "voice": "Kore" },
+    "outputDir": "C:\\Users\\YOU\\Hexacore Media"
+  },
+  "permissions": {
+    "allow": ["run_shell(git status*)", "run_shell(npm test*)"],
+    "deny": ["run_shell(rm -rf*)", "run_shell(format*)"]
+  },
+  "mcpServers": {
+    "example": { "command": "node", "args": ["path/to/mcp-server.js"], "env": {} }
+  },
+  "hooks": {
+    "PreToolUse": [{ "matcher": "run_shell", "command": "node scripts/check-command.js" }]
+  }
+}
